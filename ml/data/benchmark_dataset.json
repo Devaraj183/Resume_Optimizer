@@ -1,0 +1,733 @@
+{
+  "metadata": {
+    "version": "2.0",
+    "description": "ResumeIQ benchmark dataset — labeled resume/JD pairs for evaluating evidence-aware matching",
+    "annotation_scheme": {
+      "0": "NOT_RELEVANT — candidate has no evidence for this requirement",
+      "1": "PARTIAL — candidate has related/prerequisite evidence",
+      "2": "RELEVANT — candidate has direct, strong evidence"
+    }
+  },
+  "benchmark_pairs": [
+    {
+      "pair_id": "pair_001",
+      "candidate": {
+        "skills": ["Java", "Spring Boot", "PostgreSQL", "REST API", "Docker"],
+        "claims": [
+          {
+            "claim_id": "claim_0001",
+            "source_document": "resume.pdf",
+            "section": "EXPERIENCE",
+            "sentence_text": "Built REST APIs using Spring Boot and deployed to AWS using Docker.",
+            "skills": ["Backend Development", "API Design", "Containerization"],
+            "technologies": ["Spring Boot", "REST API", "Docker", "AWS"],
+            "has_measurable_outcome": false,
+            "confidence": 0.91
+          },
+          {
+            "claim_id": "claim_0002",
+            "source_document": "resume.pdf",
+            "section": "PROJECTS",
+            "sentence_text": "Designed PostgreSQL database schema reducing query time by 40%.",
+            "skills": ["Database Engineering"],
+            "technologies": ["PostgreSQL", "SQL"],
+            "has_measurable_outcome": true,
+            "confidence": 0.95
+          },
+          {
+            "claim_id": "claim_0003",
+            "source_document": "resume.pdf",
+            "section": "EXPERIENCE",
+            "sentence_text": "Wrote JUnit and Mockito tests achieving 85% code coverage.",
+            "skills": ["Backend Development"],
+            "technologies": ["Java"],
+            "has_measurable_outcome": true,
+            "confidence": 0.88
+          }
+        ]
+      },
+      "job": {
+        "job_title": "Backend Software Engineer",
+        "requirements": [
+          {"req_id": "req_001", "skill": "Java",        "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "5+ years Java development experience required."},
+          {"req_id": "req_002", "skill": "Spring Boot", "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "Strong Spring Boot microservices experience required."},
+          {"req_id": "req_003", "skill": "PostgreSQL",  "importance": "MEDIUM", "requirement_type": "REQUIRED", "raw_sentence": "PostgreSQL database experience required."},
+          {"req_id": "req_004", "skill": "Kubernetes",  "importance": "MEDIUM", "requirement_type": "PREFERRED","raw_sentence": "Kubernetes experience a plus."},
+          {"req_id": "req_005", "skill": "REST API",    "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "Must have REST API design experience."}
+        ]
+      },
+      "ground_truth_relevance": {
+        "req_001": 2, "req_002": 2, "req_003": 2, "req_004": 0, "req_005": 2
+      }
+    },
+    {
+      "pair_id": "pair_002",
+      "candidate": {
+        "skills": ["Python", "Machine Learning", "Scikit-Learn", "Pandas", "FastAPI"],
+        "claims": [
+          {
+            "claim_id": "claim_0004",
+            "source_document": "resume.pdf",
+            "section": "PROJECTS",
+            "sentence_text": "Built a churn prediction model using Scikit-Learn with 91% AUC on 500k customer dataset.",
+            "skills": ["Machine Learning"],
+            "technologies": ["Scikit-Learn", "Python", "Machine Learning"],
+            "has_measurable_outcome": true,
+            "confidence": 0.96
+          },
+          {
+            "claim_id": "claim_0005",
+            "source_document": "resume.pdf",
+            "section": "EXPERIENCE",
+            "sentence_text": "Developed FastAPI microservice for real-time model inference.",
+            "skills": ["Backend Development"],
+            "technologies": ["FastAPI", "Python", "REST API"],
+            "has_measurable_outcome": false,
+            "confidence": 0.89
+          }
+        ]
+      },
+      "job": {
+        "job_title": "ML Engineer",
+        "requirements": [
+          {"req_id": "req_011", "skill": "Python",          "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "Python expertise required."},
+          {"req_id": "req_012", "skill": "Machine Learning","importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "Strong ML modeling experience required."},
+          {"req_id": "req_013", "skill": "PyTorch",         "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "PyTorch experience required."},
+          {"req_id": "req_014", "skill": "Scikit-Learn",    "importance": "MEDIUM", "requirement_type": "PREFERRED","raw_sentence": "Scikit-Learn familiarity preferred."},
+          {"req_id": "req_015", "skill": "REST API",        "importance": "LOW",    "requirement_type": "PREFERRED","raw_sentence": "API development experience nice to have."}
+        ]
+      },
+      "ground_truth_relevance": {
+        "req_011": 2, "req_012": 2, "req_013": 0, "req_014": 2, "req_015": 1
+      }
+    },
+    {
+      "pair_id": "pair_003",
+      "candidate": {
+        "skills": ["React", "TypeScript", "JavaScript", "REST API", "Git"],
+        "claims": [
+          {
+            "claim_id": "claim_0006",
+            "source_document": "resume.pdf",
+            "section": "PROJECTS",
+            "sentence_text": "Built responsive dashboard using React and TypeScript for 10k+ users.",
+            "skills": ["Frontend Development"],
+            "technologies": ["React", "TypeScript"],
+            "has_measurable_outcome": true,
+            "confidence": 0.93
+          },
+          {
+            "claim_id": "claim_0007",
+            "source_document": "resume.pdf",
+            "section": "EXPERIENCE",
+            "sentence_text": "Integrated REST APIs and managed state with Redux.",
+            "skills": ["Frontend Development", "API Design"],
+            "technologies": ["REST API", "JavaScript"],
+            "has_measurable_outcome": false,
+            "confidence": 0.87
+          }
+        ]
+      },
+      "job": {
+        "job_title": "Frontend Engineer",
+        "requirements": [
+          {"req_id": "req_021", "skill": "React",      "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "React expertise required."},
+          {"req_id": "req_022", "skill": "TypeScript",  "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "TypeScript required."},
+          {"req_id": "req_023", "skill": "GraphQL",     "importance": "MEDIUM", "requirement_type": "PREFERRED","raw_sentence": "GraphQL experience preferred."},
+          {"req_id": "req_024", "skill": "REST API",    "importance": "MEDIUM", "requirement_type": "REQUIRED", "raw_sentence": "REST API integration experience required."},
+          {"req_id": "req_025", "skill": "JavaScript",  "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "Strong JavaScript fundamentals required."}
+        ]
+      },
+      "ground_truth_relevance": {
+        "req_021": 2, "req_022": 2, "req_023": 0, "req_024": 2, "req_025": 2
+      }
+    },
+    {
+      "pair_id": "pair_004",
+      "candidate": {
+        "skills": ["Java", "PostgreSQL", "SQL", "Spring Boot"],
+        "claims": [
+          {
+            "claim_id": "claim_0008",
+            "source_document": "resume.pdf",
+            "section": "EXPERIENCE",
+            "sentence_text": "Maintained legacy Java 8 monolithic application and wrote SQL queries.",
+            "skills": ["Backend Development", "Database Engineering"],
+            "technologies": ["Java", "SQL"],
+            "has_measurable_outcome": false,
+            "confidence": 0.79
+          }
+        ]
+      },
+      "job": {
+        "job_title": "Senior Java Engineer",
+        "requirements": [
+          {"req_id": "req_031", "skill": "Java",        "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "Expert-level Java required."},
+          {"req_id": "req_032", "skill": "Spring Boot", "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "Spring Boot microservices required."},
+          {"req_id": "req_033", "skill": "Kubernetes",  "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "Kubernetes deployment experience required."},
+          {"req_id": "req_034", "skill": "Apache Kafka","importance": "MEDIUM", "requirement_type": "REQUIRED", "raw_sentence": "Kafka event streaming experience required."},
+          {"req_id": "req_035", "skill": "AWS",         "importance": "MEDIUM", "requirement_type": "PREFERRED","raw_sentence": "AWS experience preferred."}
+        ]
+      },
+      "ground_truth_relevance": {
+        "req_031": 2, "req_032": 1, "req_033": 0, "req_034": 0, "req_035": 0
+      }
+    },
+    {
+      "pair_id": "pair_005",
+      "candidate": {
+        "skills": ["Python", "PyTorch", "NLP", "Machine Learning", "Pandas", "NumPy"],
+        "claims": [
+          {
+            "claim_id": "claim_0009",
+            "source_document": "resume.pdf",
+            "section": "PROJECTS",
+            "sentence_text": "Fine-tuned BERT for text classification achieving 94% F1 on industry dataset.",
+            "skills": ["Machine Learning", "Natural Language Processing"],
+            "technologies": ["PyTorch", "NLP", "Python", "Machine Learning"],
+            "has_measurable_outcome": true,
+            "confidence": 0.97
+          },
+          {
+            "claim_id": "claim_0010",
+            "source_document": "resume.pdf",
+            "section": "EXPERIENCE",
+            "sentence_text": "Built NLP pipeline for named entity recognition using spaCy and PyTorch.",
+            "skills": ["Natural Language Processing", "Machine Learning"],
+            "technologies": ["PyTorch", "NLP", "Python"],
+            "has_measurable_outcome": false,
+            "confidence": 0.92
+          }
+        ]
+      },
+      "job": {
+        "job_title": "NLP Engineer",
+        "requirements": [
+          {"req_id": "req_041", "skill": "Python",          "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "Python required."},
+          {"req_id": "req_042", "skill": "NLP",             "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "NLP expertise required."},
+          {"req_id": "req_043", "skill": "PyTorch",         "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "PyTorch experience required."},
+          {"req_id": "req_044", "skill": "Machine Learning","importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "Strong ML background required."},
+          {"req_id": "req_045", "skill": "TensorFlow",      "importance": "LOW",    "requirement_type": "PREFERRED","raw_sentence": "TensorFlow familiarity a plus."}
+        ]
+      },
+      "ground_truth_relevance": {
+        "req_041": 2, "req_042": 2, "req_043": 2, "req_044": 2, "req_045": 0
+      }
+    },
+    {
+      "pair_id": "pair_006",
+      "candidate": {
+        "skills": ["AWS", "Docker", "Kubernetes", "CI/CD", "Linux", "Python"],
+        "claims": [
+          {
+            "claim_id": "claim_0011",
+            "source_document": "resume.pdf",
+            "section": "EXPERIENCE",
+            "sentence_text": "Managed Kubernetes clusters on AWS ECS serving 500 microservices.",
+            "skills": ["Container Orchestration", "Cloud Infrastructure"],
+            "technologies": ["Kubernetes", "AWS", "Docker"],
+            "has_measurable_outcome": true,
+            "confidence": 0.94
+          },
+          {
+            "claim_id": "claim_0012",
+            "source_document": "resume.pdf",
+            "section": "PROJECTS",
+            "sentence_text": "Built CI/CD pipelines using GitHub Actions reducing release cycle by 60%.",
+            "skills": ["DevOps"],
+            "technologies": ["CI/CD"],
+            "has_measurable_outcome": true,
+            "confidence": 0.96
+          }
+        ]
+      },
+      "job": {
+        "job_title": "DevOps Engineer",
+        "requirements": [
+          {"req_id": "req_051", "skill": "Kubernetes",  "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "Kubernetes experience required."},
+          {"req_id": "req_052", "skill": "Docker",      "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "Docker containerization required."},
+          {"req_id": "req_053", "skill": "AWS",         "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "AWS cloud platform experience required."},
+          {"req_id": "req_054", "skill": "CI/CD",       "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "CI/CD pipeline experience required."},
+          {"req_id": "req_055", "skill": "Azure",       "importance": "LOW",    "requirement_type": "PREFERRED","raw_sentence": "Azure experience a plus."}
+        ]
+      },
+      "ground_truth_relevance": {
+        "req_051": 2, "req_052": 2, "req_053": 2, "req_054": 2, "req_055": 0
+      }
+    },
+    {
+      "pair_id": "pair_007",
+      "candidate": {
+        "skills": ["Python", "PostgreSQL", "Django", "REST API"],
+        "claims": [
+          {
+            "claim_id": "claim_0013",
+            "source_document": "resume.pdf",
+            "section": "PROJECTS",
+            "sentence_text": "Built SaaS platform using Django REST Framework with 1000+ API endpoints.",
+            "skills": ["Backend Development", "API Design"],
+            "technologies": ["Django", "REST API", "Python"],
+            "has_measurable_outcome": true,
+            "confidence": 0.90
+          }
+        ]
+      },
+      "job": {
+        "job_title": "Python Backend Developer",
+        "requirements": [
+          {"req_id": "req_061", "skill": "Python",      "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "Python expert required."},
+          {"req_id": "req_062", "skill": "Django",      "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "Django web framework required."},
+          {"req_id": "req_063", "skill": "PostgreSQL",  "importance": "MEDIUM", "requirement_type": "REQUIRED", "raw_sentence": "PostgreSQL experience required."},
+          {"req_id": "req_064", "skill": "REST API",    "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "REST API development required."},
+          {"req_id": "req_065", "skill": "Apache Kafka","importance": "LOW",    "requirement_type": "PREFERRED","raw_sentence": "Kafka familiarity a plus."}
+        ]
+      },
+      "ground_truth_relevance": {
+        "req_061": 2, "req_062": 2, "req_063": 1, "req_064": 2, "req_065": 0
+      }
+    },
+    {
+      "pair_id": "pair_008",
+      "candidate": {
+        "skills": ["Java", "Spring Boot", "REST API", "PostgreSQL", "Redis"],
+        "claims": [
+          {
+            "claim_id": "claim_0014",
+            "source_document": "resume.pdf",
+            "section": "EXPERIENCE",
+            "sentence_text": "Implemented caching layer using Redis reducing API latency by 70ms.",
+            "skills": ["Caching", "Backend Development"],
+            "technologies": ["Redis", "Spring Boot", "REST API"],
+            "has_measurable_outcome": true,
+            "confidence": 0.95
+          }
+        ]
+      },
+      "job": {
+        "job_title": "Backend Engineer — Fintech",
+        "requirements": [
+          {"req_id": "req_071", "skill": "Java",        "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "Java required."},
+          {"req_id": "req_072", "skill": "Spring Boot", "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "Spring Boot required."},
+          {"req_id": "req_073", "skill": "Redis",       "importance": "MEDIUM", "requirement_type": "REQUIRED", "raw_sentence": "Redis caching required."},
+          {"req_id": "req_074", "skill": "Apache Kafka","importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "Apache Kafka event streaming required."},
+          {"req_id": "req_075", "skill": "REST API",    "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "REST API expertise required."}
+        ]
+      },
+      "ground_truth_relevance": {
+        "req_071": 1, "req_072": 1, "req_073": 2, "req_074": 0, "req_075": 2
+      }
+    },
+    {
+      "pair_id": "pair_009",
+      "candidate": {
+        "skills": ["Python", "Scikit-Learn", "Pandas", "SQL", "Tableau"],
+        "claims": [
+          {
+            "claim_id": "claim_0015",
+            "source_document": "resume.pdf",
+            "section": "PROJECTS",
+            "sentence_text": "Analyzed 2M customer records using Pandas and built logistic regression model with Scikit-Learn.",
+            "skills": ["Machine Learning", "Data Analysis"],
+            "technologies": ["Pandas", "Scikit-Learn", "Python", "Machine Learning"],
+            "has_measurable_outcome": true,
+            "confidence": 0.93
+          }
+        ]
+      },
+      "job": {
+        "job_title": "Data Scientist",
+        "requirements": [
+          {"req_id": "req_081", "skill": "Python",          "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "Python required."},
+          {"req_id": "req_082", "skill": "Machine Learning","importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "ML modeling required."},
+          {"req_id": "req_083", "skill": "Scikit-Learn",    "importance": "MEDIUM", "requirement_type": "REQUIRED", "raw_sentence": "Scikit-Learn or equivalent ML library required."},
+          {"req_id": "req_084", "skill": "PyTorch",         "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "Deep learning with PyTorch required."},
+          {"req_id": "req_085", "skill": "SQL",             "importance": "MEDIUM", "requirement_type": "REQUIRED", "raw_sentence": "SQL database skills required."}
+        ]
+      },
+      "ground_truth_relevance": {
+        "req_081": 2, "req_082": 2, "req_083": 2, "req_084": 0, "req_085": 2
+      }
+    },
+    {
+      "pair_id": "pair_010",
+      "candidate": {
+        "skills": ["JavaScript", "React", "Node.js", "MongoDB", "REST API"],
+        "claims": [
+          {
+            "claim_id": "claim_0016",
+            "source_document": "resume.pdf",
+            "section": "PROJECTS",
+            "sentence_text": "Built full-stack application using React, Node.js backend, and MongoDB Atlas.",
+            "skills": ["Frontend Development", "Backend Development", "Database Engineering"],
+            "technologies": ["React", "JavaScript", "MongoDB", "REST API"],
+            "has_measurable_outcome": false,
+            "confidence": 0.88
+          }
+        ]
+      },
+      "job": {
+        "job_title": "Full Stack Developer",
+        "requirements": [
+          {"req_id": "req_091", "skill": "React",      "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "React required."},
+          {"req_id": "req_092", "skill": "TypeScript",  "importance": "MEDIUM", "requirement_type": "REQUIRED", "raw_sentence": "TypeScript preferred."},
+          {"req_id": "req_093", "skill": "MongoDB",     "importance": "MEDIUM", "requirement_type": "REQUIRED", "raw_sentence": "MongoDB required."},
+          {"req_id": "req_094", "skill": "REST API",    "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "REST API development required."},
+          {"req_id": "req_095", "skill": "GraphQL",     "importance": "LOW",    "requirement_type": "PREFERRED","raw_sentence": "GraphQL a plus."}
+        ]
+      },
+      "ground_truth_relevance": {
+        "req_091": 2, "req_092": 0, "req_093": 2, "req_094": 2, "req_095": 0
+      }
+    },
+    {
+      "pair_id": "pair_011",
+      "candidate": {
+        "skills": ["AWS", "Python", "Kubernetes", "Terraform", "CI/CD"],
+        "claims": [
+          {
+            "claim_id": "claim_0017",
+            "source_document": "resume.pdf",
+            "section": "EXPERIENCE",
+            "sentence_text": "Architected multi-region AWS infrastructure using Kubernetes and CI/CD pipelines handling 1M requests/day.",
+            "skills": ["Cloud Infrastructure", "Container Orchestration", "DevOps"],
+            "technologies": ["AWS", "Kubernetes", "CI/CD", "Python"],
+            "has_measurable_outcome": true,
+            "confidence": 0.97
+          }
+        ]
+      },
+      "job": {
+        "job_title": "Cloud Infrastructure Engineer",
+        "requirements": [
+          {"req_id": "req_101", "skill": "AWS",         "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "AWS architect required."},
+          {"req_id": "req_102", "skill": "Kubernetes",  "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "Kubernetes required."},
+          {"req_id": "req_103", "skill": "GCP",         "importance": "LOW",    "requirement_type": "PREFERRED","raw_sentence": "GCP familiarity a plus."},
+          {"req_id": "req_104", "skill": "CI/CD",       "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "CI/CD pipelines required."},
+          {"req_id": "req_105", "skill": "Docker",      "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "Docker containerization required."}
+        ]
+      },
+      "ground_truth_relevance": {
+        "req_101": 2, "req_102": 2, "req_103": 0, "req_104": 2, "req_105": 1
+      }
+    },
+    {
+      "pair_id": "pair_012",
+      "candidate": {
+        "skills": ["Java", "SQL", "REST API"],
+        "claims": [
+          {
+            "claim_id": "claim_0018",
+            "source_document": "resume.pdf",
+            "section": "EXPERIENCE",
+            "sentence_text": "Developed Java CRUD application with SQL database and REST API endpoints.",
+            "skills": ["Backend Development", "Database Engineering", "API Design"],
+            "technologies": ["Java", "SQL", "REST API"],
+            "has_measurable_outcome": false,
+            "confidence": 0.80
+          }
+        ]
+      },
+      "job": {
+        "job_title": "Senior Distributed Systems Engineer",
+        "requirements": [
+          {"req_id": "req_111", "skill": "Java",        "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "Java expert."},
+          {"req_id": "req_112", "skill": "Apache Kafka","importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "Kafka streaming required."},
+          {"req_id": "req_113", "skill": "Kubernetes",  "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "Kubernetes required."},
+          {"req_id": "req_114", "skill": "AWS",         "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "AWS required."},
+          {"req_id": "req_115", "skill": "Spring Boot", "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "Spring Boot microservices required."}
+        ]
+      },
+      "ground_truth_relevance": {
+        "req_111": 2, "req_112": 0, "req_113": 0, "req_114": 0, "req_115": 0
+      }
+    },
+    {
+      "pair_id": "pair_013",
+      "candidate": {
+        "skills": ["Python", "FastAPI", "PostgreSQL", "Docker", "REST API", "JWT"],
+        "claims": [
+          {
+            "claim_id": "claim_0019",
+            "source_document": "resume.pdf",
+            "section": "PROJECTS",
+            "sentence_text": "Built authentication microservice with FastAPI, JWT tokens, and PostgreSQL user store.",
+            "skills": ["Backend Development", "Security", "API Design"],
+            "technologies": ["FastAPI", "JWT", "PostgreSQL", "Python", "REST API"],
+            "has_measurable_outcome": false,
+            "confidence": 0.91
+          },
+          {
+            "claim_id": "claim_0020",
+            "source_document": "resume.pdf",
+            "section": "EXPERIENCE",
+            "sentence_text": "Containerized applications using Docker reducing deployment time by 80%.",
+            "skills": ["Containerization"],
+            "technologies": ["Docker"],
+            "has_measurable_outcome": true,
+            "confidence": 0.93
+          }
+        ]
+      },
+      "job": {
+        "job_title": "Backend API Engineer",
+        "requirements": [
+          {"req_id": "req_121", "skill": "Python",      "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "Python required."},
+          {"req_id": "req_122", "skill": "FastAPI",     "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "FastAPI experience required."},
+          {"req_id": "req_123", "skill": "REST API",    "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "REST API design required."},
+          {"req_id": "req_124", "skill": "PostgreSQL",  "importance": "MEDIUM", "requirement_type": "REQUIRED", "raw_sentence": "PostgreSQL required."},
+          {"req_id": "req_125", "skill": "Docker",      "importance": "MEDIUM", "requirement_type": "PREFERRED","raw_sentence": "Docker preferred."}
+        ]
+      },
+      "ground_truth_relevance": {
+        "req_121": 2, "req_122": 2, "req_123": 2, "req_124": 2, "req_125": 2
+      }
+    },
+    {
+      "pair_id": "pair_014",
+      "candidate": {
+        "skills": ["React", "JavaScript"],
+        "claims": [
+          {
+            "claim_id": "claim_0021",
+            "source_document": "resume.pdf",
+            "section": "PROJECTS",
+            "sentence_text": "Created portfolio website using React and JavaScript.",
+            "skills": ["Frontend Development"],
+            "technologies": ["React", "JavaScript"],
+            "has_measurable_outcome": false,
+            "confidence": 0.78
+          }
+        ]
+      },
+      "job": {
+        "job_title": "Senior Frontend Engineer",
+        "requirements": [
+          {"req_id": "req_131", "skill": "React",      "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "Expert React required."},
+          {"req_id": "req_132", "skill": "TypeScript",  "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "TypeScript required."},
+          {"req_id": "req_133", "skill": "GraphQL",     "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "GraphQL required."},
+          {"req_id": "req_134", "skill": "REST API",    "importance": "MEDIUM", "requirement_type": "REQUIRED", "raw_sentence": "REST API experience required."},
+          {"req_id": "req_135", "skill": "CI/CD",       "importance": "LOW",    "requirement_type": "PREFERRED","raw_sentence": "CI/CD knowledge preferred."}
+        ]
+      },
+      "ground_truth_relevance": {
+        "req_131": 1, "req_132": 0, "req_133": 0, "req_134": 0, "req_135": 0
+      }
+    },
+    {
+      "pair_id": "pair_015",
+      "candidate": {
+        "skills": ["Python", "TensorFlow", "Keras", "Machine Learning", "NLP", "PyTorch"],
+        "claims": [
+          {
+            "claim_id": "claim_0022",
+            "source_document": "resume.pdf",
+            "section": "PROJECTS",
+            "sentence_text": "Trained transformer model using TensorFlow achieving SOTA on benchmark NLP task.",
+            "skills": ["Machine Learning", "Natural Language Processing"],
+            "technologies": ["TensorFlow", "NLP", "Python", "Machine Learning"],
+            "has_measurable_outcome": true,
+            "confidence": 0.96
+          },
+          {
+            "claim_id": "claim_0023",
+            "source_document": "resume.pdf",
+            "section": "EXPERIENCE",
+            "sentence_text": "Deployed PyTorch model as REST API serving 10k daily inference requests.",
+            "skills": ["Machine Learning", "API Design"],
+            "technologies": ["PyTorch", "REST API", "Python"],
+            "has_measurable_outcome": true,
+            "confidence": 0.94
+          }
+        ]
+      },
+      "job": {
+        "job_title": "Deep Learning Engineer",
+        "requirements": [
+          {"req_id": "req_141", "skill": "PyTorch",         "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "PyTorch expert required."},
+          {"req_id": "req_142", "skill": "TensorFlow",      "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "TensorFlow experience required."},
+          {"req_id": "req_143", "skill": "NLP",             "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "NLP modeling required."},
+          {"req_id": "req_144", "skill": "Machine Learning","importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "Strong ML background required."},
+          {"req_id": "req_145", "skill": "AWS",             "importance": "LOW",    "requirement_type": "PREFERRED","raw_sentence": "Cloud deployment experience preferred."}
+        ]
+      },
+      "ground_truth_relevance": {
+        "req_141": 2, "req_142": 2, "req_143": 2, "req_144": 2, "req_145": 0
+      }
+    },
+    {
+      "pair_id": "pair_016",
+      "candidate": {
+        "skills": ["Java", "Spring Boot", "Apache Kafka", "PostgreSQL", "Redis", "Docker", "AWS"],
+        "claims": [
+          {
+            "claim_id": "claim_0024",
+            "source_document": "resume.pdf",
+            "section": "EXPERIENCE",
+            "sentence_text": "Architected event-driven microservices using Apache Kafka processing 100k events/sec.",
+            "skills": ["Backend Development", "Event Streaming"],
+            "technologies": ["Apache Kafka", "Java", "Spring Boot"],
+            "has_measurable_outcome": true,
+            "confidence": 0.97
+          },
+          {
+            "claim_id": "claim_0025",
+            "source_document": "resume.pdf",
+            "section": "PROJECTS",
+            "sentence_text": "Deployed containerized services on AWS ECS using Docker and Redis cache.",
+            "skills": ["Cloud Infrastructure", "Containerization", "Caching"],
+            "technologies": ["AWS", "Docker", "Redis"],
+            "has_measurable_outcome": false,
+            "confidence": 0.89
+          }
+        ]
+      },
+      "job": {
+        "job_title": "Principal Distributed Systems Engineer",
+        "requirements": [
+          {"req_id": "req_151", "skill": "Java",         "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "Java expert required."},
+          {"req_id": "req_152", "skill": "Spring Boot",  "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "Spring Boot required."},
+          {"req_id": "req_153", "skill": "Apache Kafka", "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "Kafka required."},
+          {"req_id": "req_154", "skill": "Kubernetes",   "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "Kubernetes orchestration required."},
+          {"req_id": "req_155", "skill": "AWS",          "importance": "MEDIUM", "requirement_type": "REQUIRED", "raw_sentence": "AWS deployment experience required."}
+        ]
+      },
+      "ground_truth_relevance": {
+        "req_151": 2, "req_152": 2, "req_153": 2, "req_154": 0, "req_155": 2
+      }
+    },
+    {
+      "pair_id": "pair_017",
+      "candidate": {
+        "skills": ["Python", "Pandas", "SQL", "Tableau"],
+        "claims": [
+          {
+            "claim_id": "claim_0026",
+            "source_document": "resume.pdf",
+            "section": "EXPERIENCE",
+            "sentence_text": "Performed data analysis on financial datasets using Pandas and SQL queries.",
+            "skills": ["Data Analysis", "Database Engineering"],
+            "technologies": ["Pandas", "SQL", "Python"],
+            "has_measurable_outcome": false,
+            "confidence": 0.83
+          }
+        ]
+      },
+      "job": {
+        "job_title": "ML Platform Engineer",
+        "requirements": [
+          {"req_id": "req_161", "skill": "Python",          "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "Python required."},
+          {"req_id": "req_162", "skill": "PyTorch",         "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "PyTorch model serving required."},
+          {"req_id": "req_163", "skill": "Machine Learning","importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "ML pipeline building required."},
+          {"req_id": "req_164", "skill": "Kubernetes",      "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "Kubernetes for model serving required."},
+          {"req_id": "req_165", "skill": "REST API",        "importance": "MEDIUM", "requirement_type": "REQUIRED", "raw_sentence": "REST API required."}
+        ]
+      },
+      "ground_truth_relevance": {
+        "req_161": 2, "req_162": 0, "req_163": 0, "req_164": 0, "req_165": 0
+      }
+    },
+    {
+      "pair_id": "pair_018",
+      "candidate": {
+        "skills": ["React", "TypeScript", "GraphQL", "REST API", "AWS", "CI/CD"],
+        "claims": [
+          {
+            "claim_id": "claim_0027",
+            "source_document": "resume.pdf",
+            "section": "EXPERIENCE",
+            "sentence_text": "Led migration from REST to GraphQL API reducing over-fetching by 60% for React frontend.",
+            "skills": ["Frontend Development", "API Design"],
+            "technologies": ["GraphQL", "REST API", "React", "TypeScript"],
+            "has_measurable_outcome": true,
+            "confidence": 0.95
+          }
+        ]
+      },
+      "job": {
+        "job_title": "Staff Frontend Engineer",
+        "requirements": [
+          {"req_id": "req_171", "skill": "React",      "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "React expert."},
+          {"req_id": "req_172", "skill": "TypeScript",  "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "TypeScript required."},
+          {"req_id": "req_173", "skill": "GraphQL",     "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "GraphQL required."},
+          {"req_id": "req_174", "skill": "AWS",         "importance": "MEDIUM", "requirement_type": "PREFERRED","raw_sentence": "Cloud experience preferred."},
+          {"req_id": "req_175", "skill": "CI/CD",       "importance": "LOW",    "requirement_type": "PREFERRED","raw_sentence": "CI/CD familiarity preferred."}
+        ]
+      },
+      "ground_truth_relevance": {
+        "req_171": 2, "req_172": 2, "req_173": 2, "req_174": 1, "req_175": 1
+      }
+    },
+    {
+      "pair_id": "pair_019",
+      "candidate": {
+        "skills": ["Java", "Spring Boot", "REST API", "SQL"],
+        "claims": [
+          {
+            "claim_id": "claim_0028",
+            "source_document": "resume.pdf",
+            "section": "EXPERIENCE",
+            "sentence_text": "Developed Spring Boot microservices with SQL database and REST API integrations.",
+            "skills": ["Backend Development", "Database Engineering", "API Design"],
+            "technologies": ["Spring Boot", "Java", "SQL", "REST API"],
+            "has_measurable_outcome": false,
+            "confidence": 0.87
+          }
+        ]
+      },
+      "job": {
+        "job_title": "Backend Engineer — Payments",
+        "requirements": [
+          {"req_id": "req_181", "skill": "Java",        "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "Java required."},
+          {"req_id": "req_182", "skill": "Spring Boot", "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "Spring Boot required."},
+          {"req_id": "req_183", "skill": "REST API",    "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "REST API required."},
+          {"req_id": "req_184", "skill": "PostgreSQL",  "importance": "MEDIUM", "requirement_type": "REQUIRED", "raw_sentence": "PostgreSQL required."},
+          {"req_id": "req_185", "skill": "Redis",       "importance": "MEDIUM", "requirement_type": "PREFERRED","raw_sentence": "Redis caching preferred."}
+        ]
+      },
+      "ground_truth_relevance": {
+        "req_181": 2, "req_182": 2, "req_183": 2, "req_184": 1, "req_185": 0
+      }
+    },
+    {
+      "pair_id": "pair_020",
+      "candidate": {
+        "skills": ["Python", "Machine Learning", "AWS", "Docker", "FastAPI", "Scikit-Learn"],
+        "claims": [
+          {
+            "claim_id": "claim_0029",
+            "source_document": "resume.pdf",
+            "section": "EXPERIENCE",
+            "sentence_text": "Deployed ML models as FastAPI services on AWS using Docker achieving 99.9% uptime.",
+            "skills": ["Machine Learning", "Backend Development", "Cloud Infrastructure"],
+            "technologies": ["FastAPI", "AWS", "Docker", "Machine Learning", "Python"],
+            "has_measurable_outcome": true,
+            "confidence": 0.96
+          },
+          {
+            "claim_id": "claim_0030",
+            "source_document": "resume.pdf",
+            "section": "PROJECTS",
+            "sentence_text": "Built fraud detection model using Scikit-Learn with 98.3% precision at 0.1% FPR.",
+            "skills": ["Machine Learning"],
+            "technologies": ["Scikit-Learn", "Python", "Machine Learning"],
+            "has_measurable_outcome": true,
+            "confidence": 0.97
+          }
+        ]
+      },
+      "job": {
+        "job_title": "MLOps Engineer",
+        "requirements": [
+          {"req_id": "req_191", "skill": "Python",          "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "Python required."},
+          {"req_id": "req_192", "skill": "Machine Learning","importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "ML model deployment required."},
+          {"req_id": "req_193", "skill": "Docker",          "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "Docker required."},
+          {"req_id": "req_194", "skill": "AWS",             "importance": "HIGH",   "requirement_type": "REQUIRED", "raw_sentence": "AWS required."},
+          {"req_id": "req_195", "skill": "Kubernetes",      "importance": "MEDIUM", "requirement_type": "PREFERRED","raw_sentence": "Kubernetes preferred."}
+        ]
+      },
+      "ground_truth_relevance": {
+        "req_191": 2, "req_192": 2, "req_193": 2, "req_194": 2, "req_195": 0
+      }
+    }
+  ]
+}

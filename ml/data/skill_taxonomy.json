@@ -1,0 +1,84 @@
+{
+  "skills": [
+    {
+      "id": "sk_java",
+      "name": "Java",
+      "category": "BACKEND",
+      "synonyms": ["Java 17", "Java 11", "JVM", "Core Java"],
+      "children": ["Spring Boot", "Spring MVC", "Hibernate", "JVM Tuning"],
+      "prerequisites": ["OOP", "Data Structures"]
+    },
+    {
+      "id": "sk_spring_boot",
+      "name": "Spring Boot",
+      "category": "BACKEND",
+      "synonyms": ["SpringBoot", "Spring Framework", "Spring Data"],
+      "children": ["Spring Security", "Spring Microservices"],
+      "prerequisites": ["Java", "REST API", "SQL"]
+    },
+    {
+      "id": "sk_python",
+      "name": "Python",
+      "category": "BACKEND",
+      "synonyms": ["Python 3", "Py3"],
+      "children": ["FastAPI", "Django", "Flask", "Pandas", "PyTorch"],
+      "prerequisites": ["Programming Fundamentals"]
+    },
+    {
+      "id": "sk_fastapi",
+      "name": "FastAPI",
+      "category": "BACKEND",
+      "synonyms": ["Fast API"],
+      "children": ["Pydantic", "Uvicorn", "Starlette"],
+      "prerequisites": ["Python", "REST API", "AsyncIO"]
+    },
+    {
+      "id": "sk_rest_api",
+      "name": "REST API",
+      "category": "BACKEND",
+      "synonyms": ["RESTful API", "REST Services", "HTTP APIs", "REST"],
+      "children": ["OpenAPI", "Swagger"],
+      "prerequisites": ["HTTP Protocols"]
+    },
+    {
+      "id": "sk_postgresql",
+      "name": "PostgreSQL",
+      "category": "DATABASE",
+      "synonyms": ["Postgres", "PG", "pgvector"],
+      "children": ["SQL", "Database Indexing", "Query Optimization"],
+      "prerequisites": ["Relational Databases"]
+    },
+    {
+      "id": "sk_kafka",
+      "name": "Apache Kafka",
+      "category": "DATA_ENGINEERING",
+      "synonyms": ["Kafka", "Kafka Streams", "Event Streaming"],
+      "children": ["Kafka Connect", "Schema Registry"],
+      "prerequisites": ["Distributed Systems", "Publish-Subscribe"]
+    },
+    {
+      "id": "sk_docker",
+      "name": "Docker",
+      "category": "CLOUD_DEVOPS",
+      "synonyms": ["Docker Containers", "Containerization"],
+      "children": ["Docker Compose", "Multi-stage Builds"],
+      "prerequisites": ["Linux Fundamentals"]
+    },
+    {
+      "id": "sk_aws",
+      "name": "AWS",
+      "category": "CLOUD_DEVOPS",
+      "synonyms": ["Amazon Web Services", "AWS Cloud"],
+      "children": ["AWS EC2", "AWS S3", "AWS Lambda", "AWS ECS"],
+      "prerequisites": ["Cloud Computing Basics"]
+    },
+    {
+      "id": "sk_pytorch",
+      "name": "PyTorch",
+      "category": "MACHINE_LEARNING",
+      "synonyms": ["Torch", "PyTorch Lightning"],
+      "children": ["Deep Learning", "Transformers", "Neural Networks"],
+      "prerequisites": ["Python", "Linear Algebra", "Machine Learning"]
+    }
+  ]
+}

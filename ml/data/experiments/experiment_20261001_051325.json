@@ -1,0 +1,46 @@
+{
+  "model_version": "resumeiq-v2.0.0",
+  "embedding_model": "all-MiniLM-L6-v2",
+  "dataset_path": "C:\\Users\\HP\\.gemini\\antigravity\\scratch\\careergraph\\ml\\data\\benchmark_dataset.json",
+  "dataset_hash": "38907550",
+  "dataset_size": 20,
+  "timestamp": "2026-10-01T05:13:25.016539Z",
+  "weights": {
+    "alpha_semantic": 0.4,
+    "beta_lexical": 0.2,
+    "gamma_evidence": 0.3,
+    "delta_prereq": 0.1
+  },
+  "baseline_results": {
+    "LEXICAL": {
+      "mode": "LEXICAL",
+      "n_pairs": 20,
+      "precision_at_5": 0.7,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_5": 0.996,
+      "hit_at_5": 1.0,
+      "avg_latency_ms": 29.3314
+    },
+    "SEMANTIC": {
+      "mode": "SEMANTIC",
+      "n_pairs": 20,
+      "precision_at_5": 0.7,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_5": 0.996,
+      "hit_at_5": 1.0,
+      "avg_latency_ms": 27.4165
+    },
+    "HYBRID": {
+      "mode": "HYBRID",
+      "n_pairs": 20,
+      "precision_at_5": 0.7,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_5": 0.9941,
+      "hit_at_5": 1.0,
+      "avg_latency_ms": 33.8947
+    }
+  }
+}

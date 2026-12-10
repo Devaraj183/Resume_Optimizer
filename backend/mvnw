@@ -1,0 +1,40 @@
+#!/usr/bin/env sh
+# ----------------------------------------------------------------
+# Maven Wrapper
+# ----------------------------------------------------------------
+# This script forwards Maven commands to the Maven Wrapper JAR.
+#
+# It is safe to commit this script to source control.
+#
+# Usage "./mvnw [options]".
+# ----------------------------------------------------------------
+
+# Determine the location of this script.
+SCRIPT_DIR=$(cd "$(dirname "$0")" && pwd)
+
+# Resolve the wrapper jar location.
+WRAPPER_JAR="$SCRIPT_DIR/.mvn/wrapper/maven-wrapper.jar"
+
+# Resolve Maven distribution URL from properties.
+MVNW_PROPERTIES="$SCRIPT_DIR/.mvn/wrapper/maven-wrapper.properties"
+if [ -f "$MVNW_PROPERTIES" ]; then
+  DISTRIBUTION_URL=$(grep '^distributionUrl=' "$MVNW_PROPERTIES" | cut -d'=' -f2-)
+else
+  echo "Maven wrapper properties not found."
+  exit 1
+fi
+
+# Determine Maven home.
+MAVEN_HOME="${SCRIPT_DIR}/.m2/wrapper/dists/$(basename "$DISTRIBUTION_URL" .zip)"
+
+# If Maven is not yet installed, download and unpack it.
+if [ ! -d "$MAVEN_HOME" ]; then
+  echo "Downloading Maven from $DISTRIBUTION_URL..."
+  mkdir -p "${SCRIPT_DIR}/.m2/wrapper/dists"
+  curl -L -o "${SCRIPT_DIR}/.m2/wrapper/dists/maven.zip" "$DISTRIBUTION_URL"
+  unzip -q "${SCRIPT_DIR}/.m2/wrapper/dists/maven.zip" -d "${SCRIPT_DIR}/.m2/wrapper/dists"
+  rm "${SCRIPT_DIR}/.m2/wrapper/dists/maven.zip"
+fi
+
+# Execute Maven with the wrapper.
+"$MAVEN_HOME/bin/mvn" "$@"

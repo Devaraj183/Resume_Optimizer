@@ -1,0 +1,71 @@
+version: '3.8'
+
+services:
+  careergraph-db:
+    image: pgvector/pgvector:pg15
+    container_name: careergraph-db
+    environment:
+      POSTGRES_DB: careergraph_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgrespassword
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d careergraph_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  careergraph-redis:
+    image: redis:7.0-alpine
+    container_name: careergraph-redis
+    ports:
+      - "6379:6379"
+
+  careergraph-ml:
+    build:
+      context: ./ml
+      dockerfile: Dockerfile
+    container_name: careergraph-ml
+    environment:
+      - EMBEDDING_MODEL_NAME=sentence-transformers/all-MPNet-base-v2
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  careergraph-backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: careergraph-backend
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://careergraph-db:5432/careergraph_db
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=postgrespassword
+      - ML_SERVICE_URL=http://careergraph-ml:8000
+    ports:
+      - "8080:8080"
+    depends_on:
+      careergraph-db:
+        condition: service_healthy
+      careergraph-ml:
+        condition: service_healthy
+
+  careergraph-frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: careergraph-frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - careergraph-backend
+
+volumes:
+  pgdata:

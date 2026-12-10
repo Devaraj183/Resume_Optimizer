@@ -1,0 +1,847 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   ResuMech — Premium Professional Design System
+   Modern Neo-Grotesque Sans-Serif Typography (Plus Jakarta Sans & Inter)
+   ───────────────────────────────────────────────────────────────────────────── */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --font-primary: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-body: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+html, body, #root {
+  min-height: 100%;
+  width: 100%;
+  font-family: var(--font-primary);
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: #0F172A;
+  letter-spacing: -0.011em;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+}
+
+
+body {
+  background: #FFFFFF;
+  overflow-x: hidden;
+}
+
+
+/* ── Gradient Typography ─────────────────────────────────────────────────── */
+.text-gradient {
+  background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 40%, #DB2777 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-blue {
+  background: linear-gradient(135deg, #2563EB 0%, #4F46E5 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Ultra-Realistic Liquid Glass Pill Capsule Navbar ─────────────────────── */
+.navbar-liquid-glass-wrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 16px 24px 0;
+  z-index: 50;
+  flex-shrink: 0;
+}
+
+.navbar-liquid-glass {
+  position: relative;
+  width: min(1040px, 94vw);
+  height: 60px;
+  border-radius: 9999px;
+  padding: 6px 14px 6px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  /* Transparent liquid glass base */
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.65) 0%,
+    rgba(255, 255, 255, 0.18) 45%,
+    rgba(255, 255, 255, 0.32) 100%
+  );
+  backdrop-filter: blur(32px) saturate(220%);
+  -webkit-backdrop-filter: blur(32px) saturate(220%);
+  border: 1.5px solid rgba(255, 255, 255, 0.88);
+
+  /* Deep multi-layered optical refraction and specular shadows */
+  box-shadow:
+    0 24px 48px -12px rgba(15, 23, 42, 0.12),
+    0 8px 20px -4px rgba(31, 38, 135, 0.06),
+    inset 0 2.5px 2px rgba(255, 255, 255, 0.98),
+    inset 0 -2px 3px rgba(255, 255, 255, 0.5),
+    inset 4px 0 8px rgba(255, 255, 255, 0.75),
+    inset -4px 0 8px rgba(255, 255, 255, 0.75),
+    0 0 0 1px rgba(255, 255, 255, 0.55);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Bright specular top highlight reflection strip (exact match to liquid glass capsule reference) */
+.navbar-liquid-glass::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 22px;
+  right: 22px;
+  height: 46%;
+  border-radius: 9999px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(255, 255, 255, 0.35) 45%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 1);
+}
+
+/* Left lens meniscus curved highlight */
+.navbar-liquid-glass::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 5px;
+  width: 26px;
+  height: calc(100% - 8px);
+  border-radius: 9999px 0 0 9999px;
+  background: radial-gradient(
+    ellipse at 25% 50%,
+    rgba(255, 255, 255, 0.85) 0%,
+    rgba(255, 255, 255, 0.25) 50%,
+    rgba(255, 255, 255, 0) 75%
+  );
+  pointer-events: none;
+}
+
+/* Right lens meniscus curved highlight overlay */
+.navbar-liquid-glass-right-glare {
+  position: absolute;
+  top: 4px;
+  right: 5px;
+  width: 26px;
+  height: calc(100% - 8px);
+  border-radius: 0 9999px 9999px 0;
+  background: radial-gradient(
+    ellipse at 75% 50%,
+    rgba(255, 255, 255, 0.85) 0%,
+    rgba(255, 255, 255, 0.25) 50%,
+    rgba(255, 255, 255, 0) 75%
+  );
+  pointer-events: none;
+}
+
+/* ── Transparent Showcase Frame (Zero background box, clean floating resumes) ── */
+.showcase-transparent-container {
+  position: relative;
+  width: 100%;
+  max-width: 530px;
+  height: min(480px, 66vh);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Floating indicator switcher pills in liquid glass design */
+.showcase-nav-dots {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 4px 16px rgba(15, 23, 42, 0.1),
+    inset 0 1px 1px #FFFFFF;
+  z-index: 10;
+}
+
+.showcase-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(148, 163, 184, 0.55);
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.showcase-dot.active {
+  width: 26px;
+  background: linear-gradient(135deg, #4F46E5, #7C3AED);
+  box-shadow: 0 2px 8px rgba(79, 70, 229, 0.45);
+}
+
+/* ── EXACT Segmented Liquid Glass Button Styles (from User Screenshots) ────── */
+.nav-segmented-pill {
+  position: relative;
+  padding: 7px 18px;
+  border-radius: 9999px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #334155;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+.nav-segmented-pill:hover {
+  color: #0F172A;
+}
+
+/* Active Segmented Pill - Exact match to user screenshot (Dates, Months, Flexible beveled pill) */
+.nav-segmented-pill.active {
+  color: #0F172A;
+  font-weight: 600;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F5F7FA 52%, #E9ECEF 100%);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.08),
+    0 3px 10px -2px rgba(15, 23, 42, 0.09),
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    inset 0 1.5px 1px #FFFFFF,
+    inset 0 -1.5px 2px rgba(0, 0, 0, 0.08);
+}
+
+/* Beveled Liquid Glass Action Buttons (Match User Screenshot) */
+.btn-liquid-glass {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F5F7FA 52%, #E9ECEF 100%);
+  color: #0F172A;
+  font-size: 13.5px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  letter-spacing: -0.01em;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.08),
+    0 3px 10px -2px rgba(15, 23, 42, 0.08),
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    inset 0 1.5px 1px #FFFFFF,
+    inset 0 -1.5px 2px rgba(0, 0, 0, 0.08);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  text-decoration: none;
+}
+
+.btn-liquid-glass:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.11),
+    0 5px 14px -2px rgba(15, 23, 42, 0.12),
+    0 2px 4px rgba(15, 23, 42, 0.05),
+    inset 0 1.5px 1px #FFFFFF,
+    inset 0 -1.5px 2px rgba(0, 0, 0, 0.08);
+}
+
+.btn-liquid-glass:active {
+  transform: translateY(0);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.1),
+    0 1px 3px rgba(15, 23, 42, 0.08),
+    inset 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+/* Primary Liquid Glass Gradient Button (with beveled rim) */
+.btn-liquid-glass-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #5B50EC 0%, #4338CA 52%, #3730A3 100%);
+  color: #FFFFFF;
+  font-size: 13.5px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  letter-spacing: -0.01em;
+  box-shadow:
+    0 0 0 1px rgba(55, 48, 163, 0.6),
+    0 4px 14px -2px rgba(79, 70, 229, 0.45),
+    0 1px 3px rgba(79, 70, 229, 0.25),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.45),
+    inset 0 -1.5px 2px rgba(0, 0, 0, 0.25);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  text-decoration: none;
+}
+
+.btn-liquid-glass-primary:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(180deg, #685EFA 0%, #4F46E5 52%, #3E34B5 100%);
+  box-shadow:
+    0 0 0 1px rgba(55, 48, 163, 0.7),
+    0 6px 20px -2px rgba(79, 70, 229, 0.55),
+    0 2px 4px rgba(79, 70, 229, 0.3),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.55),
+    inset 0 -1.5px 2px rgba(0, 0, 0, 0.25);
+}
+
+.btn-liquid-glass-primary:active {
+  transform: translateY(0);
+}
+
+/* ── Main Glass Cards ────────────────────────────────────────────────────── */
+.resumech-glass-card {
+  background: rgba(255, 255, 255, 0.80);
+  backdrop-filter: blur(32px) saturate(180%);
+  -webkit-backdrop-filter: blur(32px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 24px 60px -12px rgba(15, 23, 42, 0.10),
+    0 4px 20px -4px rgba(15, 23, 42, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+  border-radius: 28px;
+}
+
+.resumech-glass-subcard {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.90);
+  box-shadow:
+    0 4px 16px -4px rgba(15, 23, 42, 0.06),
+    0 1px 4px rgba(15, 23, 42, 0.03),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.resumech-glass-subcard:hover {
+  border-color: rgba(199, 210, 254, 0.85);
+  box-shadow:
+    0 8px 24px -4px rgba(79, 70, 229, 0.08),
+    0 2px 8px rgba(15, 23, 42, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98);
+}
+
+/* ── Liquid Glass Floating Badges (the KEY piece) ────────────────────────── */
+.resumech-floating-badge {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(24px) saturate(200%);
+  -webkit-backdrop-filter: blur(24px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 20px 48px -8px rgba(15, 23, 42, 0.12),
+    0 8px 20px -4px rgba(15, 23, 42, 0.06),
+    0 0 0 1px rgba(255, 255, 255, 0.6) inset,
+    0 1px 0 rgba(255, 255, 255, 1) inset;
+  border-radius: 20px;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+}
+
+.resumech-floating-badge:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow:
+    0 28px 60px -8px rgba(15, 23, 42, 0.16),
+    0 12px 24px -4px rgba(15, 23, 42, 0.08),
+    0 0 0 1px rgba(255, 255, 255, 0.8) inset,
+    0 1px 0 rgba(255, 255, 255, 1) inset;
+}
+
+.floating-badge-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ── Premium Buttons ─────────────────────────────────────────────────────── */
+.btn-primary-gradient {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #4338CA 0%, #5B21B6 50%, #6D28D9 100%);
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 6px 20px rgba(79, 70, 229, 0.35),
+    0 2px 6px rgba(79, 70, 229, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+
+.btn-primary-gradient::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0.14) 0%, transparent 60%);
+  border-radius: inherit;
+}
+
+.btn-primary-gradient:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 10px 28px rgba(79, 70, 229, 0.45),
+    0 4px 10px rgba(79, 70, 229, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+.btn-primary-gradient:active {
+  transform: translateY(0);
+  box-shadow:
+    0 3px 10px rgba(79, 70, 229, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.btn-glass-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 24px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.80);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: #1E293B;
+  font-size: 14.5px;
+  font-weight: 600;
+  border: 1px solid rgba(203, 213, 225, 0.85);
+  cursor: pointer;
+  box-shadow:
+    0 2px 8px rgba(15, 23, 42, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  transition: all 0.2s ease;
+  letter-spacing: -0.01em;
+}
+
+.btn-glass-secondary:hover {
+  background: #ffffff;
+  border-color: #94A3B8;
+  transform: translateY(-1px);
+  box-shadow:
+    0 6px 16px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.btn-glass-secondary:active {
+  transform: translateY(0);
+}
+
+/* ── Play Button Circle ──────────────────────────────────────────────────── */
+.play-circle {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4F46E5, #7C3AED);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(79, 70, 229, 0.4);
+  flex-shrink: 0;
+}
+
+/* ── Navigation ──────────────────────────────────────────────────────────── */
+.nav-link-item {
+  color: #475569;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  padding: 7px 14px;
+  border-radius: 10px;
+  transition: all 0.18s ease;
+  background: transparent;
+  border: none;
+  letter-spacing: -0.01em;
+}
+
+.nav-link-item:hover {
+  color: #0F172A;
+  background: rgba(241, 245, 249, 0.9);
+}
+
+.nav-link-item.active {
+  color: #4F46E5;
+  font-weight: 650;
+  background: rgba(238, 242, 255, 0.95);
+  border: 1px solid rgba(199, 210, 254, 0.6);
+}
+
+/* ── Logo Badge ──────────────────────────────────────────────────────────── */
+.logo-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #4F46E5 0%, #6D28D9 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 6px 16px rgba(79, 70, 229, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+/* ── AI Badge Pill ───────────────────────────────────────────────────────── */
+.ai-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 14px 5px 8px;
+  border-radius: 9999px;
+  background: rgba(238, 242, 255, 0.9);
+  border: 1px solid rgba(199, 210, 254, 0.7);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.10);
+  width: fit-content;
+}
+
+.ai-badge-pill .icon-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #4F46E5, #7C3AED);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Trust Badges ────────────────────────────────────────────────────────── */
+.trust-badge {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.trust-badge-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── 3D Glass Resume Tablet ──────────────────────────────────────────────── */
+.glass-resume-tablet {
+  position: relative;
+  width: 315px;
+  height: 415px;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(40px) saturate(220%);
+  -webkit-backdrop-filter: blur(40px) saturate(220%);
+  border: 1px solid rgba(255, 255, 255, 1);
+  box-shadow:
+    0 40px 80px -12px rgba(15, 23, 42, 0.18),
+    0 12px 28px -4px rgba(15, 23, 42, 0.08),
+    0 4px 10px rgba(15, 23, 42, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 1px 0 0 rgba(255, 255, 255, 0.8);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transform: perspective(1000px) rotateY(-8deg) rotateX(4deg) rotateZ(-1deg);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+}
+
+.glass-resume-tablet:hover {
+  transform: perspective(1000px) rotateY(-3deg) rotateX(1deg) rotateZ(0deg) translateY(-6px);
+  box-shadow:
+    0 50px 100px -12px rgba(15, 23, 42, 0.22),
+    0 16px 36px -4px rgba(15, 23, 42, 0.1),
+    0 6px 14px rgba(15, 23, 42, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+/* Subtle iridescent edge sheen */
+.glass-resume-tablet::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255,255,255,0.5) 0%, transparent 50%, rgba(139, 92, 246, 0.04) 100%);
+  pointer-events: none;
+}
+
+.resume-skeleton-line {
+  height: 7px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #E8EDF5 0%, #F1F5FB 50%, #E8EDF5 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skill-pill {
+  padding: 4px 11px;
+  border-radius: 9px;
+  background: rgba(241, 245, 249, 0.9);
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  font-size: 11px;
+  font-weight: 650;
+  color: #334155;
+  letter-spacing: -0.005em;
+}
+
+/* ── ATS Score Ring ──────────────────────────────────────────────────────── */
+.score-circle-wrap {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.score-circle-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.score-circle-bg {
+  fill: none;
+  stroke: #E2E8F0;
+  stroke-width: 5;
+}
+
+.score-circle-progress {
+  fill: none;
+  stroke: url(#scoreGradient);
+  stroke-width: 5;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1s ease;
+}
+
+/* ── Sidebar Navigation ──────────────────────────────────────────────────── */
+.sidebar-nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 13px;
+  border-radius: 11px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #64748B;
+  background: transparent;
+  border: none;
+  width: 100%;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: left;
+  letter-spacing: -0.01em;
+}
+
+.sidebar-nav-btn:hover {
+  color: #0F172A;
+  background: rgba(241, 245, 249, 0.9);
+}
+
+.sidebar-nav-btn.active {
+  color: #4338CA;
+  background: linear-gradient(135deg, rgba(238, 242, 255, 1), rgba(245, 243, 255, 0.9));
+  font-weight: 650;
+  border: 1px solid rgba(199, 210, 254, 0.5);
+}
+
+/* ── Module Quick Action Tiles ───────────────────────────────────────────── */
+.quick-action-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 2px 8px rgba(15, 23, 42, 0.03),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.quick-action-box:hover {
+  background: #ffffff;
+  transform: translateY(-2px);
+  box-shadow:
+    0 8px 20px rgba(15, 23, 42, 0.06),
+    0 2px 6px rgba(15, 23, 42, 0.03),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+  border-color: rgba(199, 210, 254, 0.7);
+}
+
+.action-icon-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ── Data Tables ─────────────────────────────────────────────────────────── */
+.table-row-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  transition: all 0.16s ease;
+  cursor: pointer;
+}
+
+.table-row-item:hover {
+  background: #ffffff;
+  border-color: rgba(199, 210, 254, 0.6);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+/* ── Status Pills ────────────────────────────────────────────────────────── */
+.status-pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 650;
+  display: inline-flex;
+  align-items: center;
+  letter-spacing: 0.005em;
+}
+
+.status-pill-green {
+  background: #DCFCE7;
+  color: #15803D;
+  border: 1px solid #BBF7D0;
+}
+
+.status-pill-blue {
+  background: #DBEAFE;
+  color: #1D4ED8;
+  border: 1px solid #BFDBFE;
+}
+
+.status-pill-teal {
+  background: #CCFBF1;
+  color: #0F766E;
+  border: 1px solid #99F6E4;
+}
+
+.status-pill-gray {
+  background: #F1F5F9;
+  color: #475569;
+  border: 1px solid #E2E8F0;
+}
+
+/* ── Hero Section Background Decoration ─────────────────────────────────── */
+.hero-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+/* ── Modal Overlays ──────────────────────────────────────────────────────── */
+.resumech-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 20px;
+}
+
+.resumech-modal-window {
+  width: min(860px, 95vw);
+  max-height: 88vh;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  box-shadow:
+    0 32px 80px -12px rgba(15, 23, 42, 0.22),
+    0 8px 24px rgba(15, 23, 42, 0.08);
+  padding: 28px 32px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ── Custom Scrollbar ────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.38); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.55); }
+
+/* ── Button base reset ───────────────────────────────────────────────────── */
+button { font-family: inherit; }
